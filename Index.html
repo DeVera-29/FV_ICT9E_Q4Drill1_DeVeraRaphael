@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electricity Usage Classifier</title>
+    <style>
+        
+        body {
+            background-color: #1c1b1b; 
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #070707;
+            padding: 30px;
+            border-radius: 10px;
+            border: 2px solid #be1717; 
+            box-shadow: 0 0 20px rgba(207, 54, 54, 0.3); 
+            text-align: center;
+            width: 350px;
+        }
+
+        h1  {
+            color: #e33737; 
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        input {
+            width: 80%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #504e4e;
+            background-color: #171717;
+            color: white;
+            border-radius: 5px;
+            outline: none;
+        }
+        button {
+            background-color: #ff0000;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+        button:hover {
+            background-color: #a50505;
+            box-shadow: 0 0 10px #d00909;
+        }
+        p {
+            font-size: 0.9rem;
+            color: #bfbebe;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Electricity Consumption Classifier</h1>
+        
+        <p>Enter your monthly usage in kWh:</p>
+        <input type="text" id="Usage" class="form-control" placeholder="Type kWh here...">
+        <button class="btn btn-info" onclick="checkUsage()">Classify Usage</button>
+    </div>
+
+    <script>
+        function checkUsage() {
+            var usage = document.getElementById("Usage").value;
+
+            if (usage === "" || isNaN(usage) || usage < 0) {
+                alert("Please input a valid # of kWh.");
+            } 
+             else if (usage <= 100) {
+                alert("Category: Basic Consumption-Description: Discounted electricity rates");
+            } 
+             else if (usage <= 200) {
+                alert("Category: Low Consumption-Description: Normal residential rate");
+            } 
+            else if (usage <= 300) {
+                alert("Category: Average Consumption-Description: Typical electricity usage");
+            } 
+            else if (usage <= 500) {
+                alert("Category: High Consumption-Description: Higher electricity usage");
+            } 
+            else {
+                alert("Category: Extreme Consumption-Description: Heavy electricity users");
+            }
+        }
+    </script>
+</body>
+</html>
